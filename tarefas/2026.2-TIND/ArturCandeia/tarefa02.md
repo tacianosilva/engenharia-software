@@ -97,3 +97,18 @@ Para executar:
 Como nenhum teste usa o banco, os 8 rodam em menos de um segundo. Para conferir se eles percebem erros, cinco regras do código foram quebradas de propósito, uma de cada vez, e em todas algum teste falhou. Os testes foram escritos com apoio de IA (Claude Code).
 
 **Minha experiência:** o que eu não esperava é que o teste com mocks fica preso ao código. Se alguém mudar o nome de um método, como `tem_inscritos`, o teste quebra, mesmo com a regra ainda funcionando.
+
+### 3. Testes de unidade e testes de integração
+
+**Testes de integração** verificam se as partes do sistema funcionam juntas: por exemplo, a rota, a validação, a permissão e o banco de dados.
+
+| | Teste de unidade | Teste de integração |
+|---|---|---|
+| **O que verifica** | Uma função ou método, isolado | Várias partes trabalhando juntas |
+| **Dependências** | Simuladas com mocks | Reais, com um banco de teste |
+| **Velocidade** | Muito rápido | Mais lento |
+| **Quando falha** | Mostra o ponto exato do erro | Mostra que há um problema na ligação entre as partes |
+
+**No projeto, há os dois.** Nesta tarefa, foram feitos testes de **unidade**. O SIGAEX já tinha testes de **integração** do mesmo CRUD, que fazem a requisição à API e conferem o resultado no banco de teste, como em [`test_cadastro_evento_api.py`](https://github.com/labens-ufrn/sigaex-backend/blob/task/127/api/tests/test_cadastro_evento_api.py). Um completa o outro: o de unidade confere cada regra, e o de integração confere se tudo funciona em conjunto.
+
+**Issue e Pull Request dos testes:** [issue 127](https://github.com/labens-ufrn/sigaex-backend/issues/127) e [PR 128](https://github.com/labens-ufrn/sigaex-backend/pull/128)
