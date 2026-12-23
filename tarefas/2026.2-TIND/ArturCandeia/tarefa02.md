@@ -78,3 +78,22 @@ O CRUD atende às histórias US-01 (criar evento), US-02 (listar eventos), US-03
 | Deletar | `DELETE /eventos/{id}/` | Só apaga rascunho sem inscritos nem presenças |
 
 O código está em [`api/views/evento.py`](https://github.com/labens-ufrn/sigaex-backend/blob/task/127/api/views/evento.py) e [`api/serializers/evento.py`](https://github.com/labens-ufrn/sigaex-backend/blob/task/127/api/serializers/evento.py).
+
+### 2. Testes de unidade do CRUD
+
+São 8 testes, 2 para cada operação: [`api/tests/test_evento_unidade.py`](https://github.com/labens-ufrn/sigaex-backend/blob/task/127/api/tests/test_evento_unidade.py).
+
+| Operação | O que é testado | O que foi simulado |
+|---|---|---|
+| Inserir | Grava com quem está logado como organizador; recusa término antes do início | A requisição e a gravação no banco (`Evento.save`) |
+| Consultar | Mostra os dados de gestão a quem gerencia e só os públicos aos outros | A busca do evento, a permissão e os serializers |
+| Atualizar | Muda só o campo enviado; não volta a rascunho com inscritos | A gravação e a resposta de `tem_inscritos` |
+| Deletar | Apaga um rascunho sem inscritos; preserva evento publicado ou com inscritos | O evento inteiro |
+
+Para executar:
+
+    python manage.py test api.tests.test_evento_unidade
+
+Como nenhum teste usa o banco, os 8 rodam em menos de um segundo. Para conferir se eles percebem erros, cinco regras do código foram quebradas de propósito, uma de cada vez, e em todas algum teste falhou. Os testes foram escritos com apoio de IA (Claude Code).
+
+**Minha experiência:** o que eu não esperava é que o teste com mocks fica preso ao código. Se alguém mudar o nome de um método, como `tem_inscritos`, o teste quebra, mesmo com a regra ainda funcionando.
