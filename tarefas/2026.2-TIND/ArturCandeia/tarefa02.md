@@ -45,3 +45,13 @@ Utilizo o **Visual Studio Code**, um editor de código leve e extensível, com a
 - **Call stack**, que mostra a sequência de chamadas até o ponto atual;
 - **Debug Console**, para executar expressões durante a depuração;
 - configuração por `launch.json`, com opção pronta para rodar projetos Django com o debugger ligado.
+
+### 5. Tutorial de CRUD com testes
+
+Tutorial: [Como criar uma API em Django - Criando um CRUD - Aula Completa](https://youtu.be/Q2tEqNfgIXM?si=u0jUwo-3SJJKKaJ-)
+
+Descreve o passo a passo da criação de um CRUD em python
+
+Tutorial: [Como realizar TESTES em sua aplicação com DJANGO](https://www.youtube.com/watch?v=OAlDpOLQXKw)
+
+Ensina como realizar e quais os diferentes tipos de teste em DJANGO e como aplicar no seu projeto
