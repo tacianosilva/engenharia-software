@@ -34,3 +34,14 @@ Links:
 - unittest.mock: https://docs.python.org/3/library/unittest.mock.html
 - pytest: https://docs.pytest.org/
 - pytest-django: https://pytest-django.readthedocs.io/
+
+### 4. IDE e ferramentas de debug
+
+Utilizo o **Visual Studio Code**, um editor de código leve e extensível, com a extensão oficial de Python. Para depuração, ele traz integrado:
+
+- **Breakpoints**, que pausam a execução em uma linha escolhida (também condicionais);
+- **Execução passo a passo** (step over, step into, step out e continue);
+- **Painel de variáveis e watch**, para ver e acompanhar valores durante a pausa;
+- **Call stack**, que mostra a sequência de chamadas até o ponto atual;
+- **Debug Console**, para executar expressões durante a depuração;
+- configuração por `launch.json`, com opção pronta para rodar projetos Django com o debugger ligado.
