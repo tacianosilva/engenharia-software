@@ -55,3 +55,9 @@ Descreve o passo a passo da criação de um CRUD em python
 Tutorial: [Como realizar TESTES em sua aplicação com DJANGO](https://www.youtube.com/watch?v=OAlDpOLQXKw)
 
 Ensina como realizar e quais os diferentes tipos de teste em DJANGO e como aplicar no seu projeto
+
+### 6. Mock Objects em testes de unidade
+
+Mock objects são objetos simulados que substituem as dependências reais de uma unidade durante o teste, como banco de dados, serviços externos, APIs ou envio de e-mail. Eles permitem testar a unidade de forma isolada, sem depender de recursos lentos, instáveis ou difíceis de configurar.
+
+Com um mock é possível definir o que a dependência vai retornar e também verificar como ela foi usada, por exemplo, se um método foi chamado e com quais argumentos. Isso torna os testes mais rápidos e previsíveis. Termos parecidos são *stub* (devolve respostas fixas), *fake* (implementação simplificada) e *spy* (registra as chamadas). O cuidado é não exagerar: mocks demais deixam o teste preso à implementação e podem esconder problemas de integração, que são cobertos pelos testes de integração.
