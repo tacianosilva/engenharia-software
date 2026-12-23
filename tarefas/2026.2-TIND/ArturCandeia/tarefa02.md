@@ -61,3 +61,20 @@ Ensina como realizar e quais os diferentes tipos de teste em DJANGO e como aplic
 Mock objects são objetos simulados que substituem as dependências reais de uma unidade durante o teste, como banco de dados, serviços externos, APIs ou envio de e-mail. Eles permitem testar a unidade de forma isolada, sem depender de recursos lentos, instáveis ou difíceis de configurar.
 
 Com um mock é possível definir o que a dependência vai retornar e também verificar como ela foi usada, por exemplo, se um método foi chamado e com quais argumentos. Isso torna os testes mais rápidos e previsíveis. Termos parecidos são *stub* (devolve respostas fixas), *fake* (implementação simplificada) e *spy* (registra as chamadas). O cuidado é não exagerar: mocks demais deixam o teste preso à implementação e podem esconder problemas de integração, que são cobertos pelos testes de integração.
+
+## Repositório do projeto
+
+O [sigaex-backend](https://github.com/labens-ufrn/sigaex-backend) é a API do SIGAEX, o Sistema Integrado de Gestão de Eventos. Ela cadastra eventos e atividades, controla os perfis de acesso e registra a presença por QR Code. As telas ficam no [sigaex-frontend](https://github.com/labens-ufrn/sigaex-frontend).
+
+### 1. CRUD implementado: eventos
+
+O CRUD atende às histórias US-01 (criar evento), US-02 (listar eventos), US-03 (editar evento) e US-04 (status e visibilidade). Só o Organizador do evento e o Administrador alteram os dados.
+
+| Operação | Rota | Regra principal |
+|---|---|---|
+| Inserir | `POST /eventos/` | O organizador é sempre quem está logado, e o término não pode ser antes do início |
+| Consultar | `GET /eventos/` e `GET /eventos/{id}/` | Quem gerencia vê todos os dados; os outros, só os públicos |
+| Atualizar | `PATCH /eventos/{id}/` | Um evento com inscritos não volta a rascunho |
+| Deletar | `DELETE /eventos/{id}/` | Só apaga rascunho sem inscritos nem presenças |
+
+O código está em [`api/views/evento.py`](https://github.com/labens-ufrn/sigaex-backend/blob/task/127/api/views/evento.py) e [`api/serializers/evento.py`](https://github.com/labens-ufrn/sigaex-backend/blob/task/127/api/serializers/evento.py).
