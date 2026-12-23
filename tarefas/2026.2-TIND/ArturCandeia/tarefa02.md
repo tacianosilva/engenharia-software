@@ -17,3 +17,20 @@ Os **testes de unidade** verificam a menor parte testável do código, normalmen
 O projeto da disciplina é o **SIGAEX**, um sistema de gestão de eventos acadêmicos. O back-end é desenvolvido em **Python** com o framework web **Django**. Python é uma linguagem de alto nível, de sintaxe simples e com um ecossistema grande de bibliotecas. Django é um framework que segue o padrão MTV (Model-Template-View) e já traz ORM para acesso a banco de dados, sistema de autenticação, painel administrativo, formulários e um framework de testes embutido.
 
 Stack: Python, Django e Django REST Framework no back-end; Vue 3, TypeScript e Vite no front-end; SQLite como banco de dados de desenvolvimento (padrão do Django); e Git/GitHub para controle de versão.
+
+### 3. Framework de testes de unidade
+
+Para o projeto será usado o **framework de testes do próprio Django**, que se baseia no módulo `unittest` da biblioteca padrão do Python. Os testes são escritos em classes que herdam de `django.test.TestCase`, que roda cada teste dentro de uma transação e cria um banco de dados separado e vazio para os testes, sem tocar nos dados reais. Os testes ficam em arquivos com nome começando por `test` (como `tests.py`) e são executados com:
+
+    python manage.py test
+
+Para testes de unidade, o Django tem também a classe `SimpleTestCase`, que recusa consultas ao banco. Foi a usada nesta tarefa, com o módulo `unittest.mock`.
+
+Como alternativa, existe o **pytest** com o plugin **pytest-django**, que permite escrever testes como funções simples e com menos código repetitivo.
+
+Links:
+- Django (testes): https://docs.djangoproject.com/en/stable/topics/testing/
+- unittest: https://docs.python.org/3/library/unittest.html
+- unittest.mock: https://docs.python.org/3/library/unittest.mock.html
+- pytest: https://docs.pytest.org/
+- pytest-django: https://pytest-django.readthedocs.io/
